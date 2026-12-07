@@ -1,0 +1,26 @@
+services:
+  qurbantrack:
+    image: ${APP_IMAGE:-ghcr.io/fawwazfara/qurbantrack:latest}
+    build: .
+    container_name: qurbantrack-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - qurbantrack_data:/app/data
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: qurbantrack-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - qurbantrack
+
+volumes:
+  qurbantrack_data:
