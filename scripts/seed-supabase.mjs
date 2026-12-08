@@ -19,7 +19,8 @@ const sb = createClient(supabaseUrl, serviceKey, {
 
 const INITIAL_USERS = [
   {
-    email: "admin@alamanah.or.id",
+    email: "admin@assajjad.com",
+    legacyEmails: ["admin@alamanah.or.id"],
     password: "password123",
     fullName: "H. Ahmad Fauzi",
     phone: "081288104400",
@@ -27,7 +28,8 @@ const INITIAL_USERS = [
     roleId: "admin",
   },
   {
-    email: "panitia@alamanah.or.id",
+    email: "panitia@assajjad.com",
+    legacyEmails: ["panitia@alamanah.or.id"],
     password: "password123",
     fullName: "Ridwan Hakim",
     phone: "081399201122",
@@ -35,7 +37,8 @@ const INITIAL_USERS = [
     roleId: "panitia",
   },
   {
-    email: "peserta@alamanah.or.id",
+    email: "user@assajjad.com",
+    legacyEmails: ["peserta@alamanah.or.id", "peserta@assajjad.com"],
     password: "password123",
     fullName: "Budi Santoso",
     phone: "081234567890",
@@ -53,6 +56,23 @@ async function main() {
 
   for (const u of INITIAL_USERS) {
     let authUser = existingUsers.find((eu) => eu.email?.toLowerCase() === u.email.toLowerCase());
+    if (!authUser && u.legacyEmails?.length) {
+      authUser = existingUsers.find((eu) =>
+        u.legacyEmails.some((old) => old.toLowerCase() === eu.email?.toLowerCase())
+      );
+      if (authUser) {
+        const { data: updated, error: updateErr } = await sb.auth.admin.updateUserById(authUser.id, {
+          email: u.email,
+          password: u.password,
+          email_confirm: true,
+          user_metadata: { full_name: u.fullName, role_id: u.roleId },
+        });
+        if (updateErr) throw updateErr;
+        authUser = updated.user;
+        console.log("Migrated Auth user email to:", u.email);
+      }
+    }
+
     if (!authUser) {
       const { data: created, error: createErr } = await sb.auth.admin.createUser({
         email: u.email,
@@ -64,25 +84,49 @@ async function main() {
       authUser = created.user;
       console.log("Created Auth user:", u.email);
     } else {
-      console.log("Auth user already exists:", u.email);
+      console.log("Auth user ready:", u.email);
     }
 
-    const { data: prof, error: profErr } = await sb
+    const { data: existingProfileByAuth } = await sb
       .from("profiles")
-      .upsert(
-        {
-          auth_user_id: authUser.id,
+      .select("id")
+      .eq("auth_user_id", authUser.id)
+      .maybeSingle();
+
+    let prof;
+    let profErr;
+    if (existingProfileByAuth?.id) {
+      ({ data: prof, error: profErr } = await sb
+        .from("profiles")
+        .update({
           email: u.email,
           full_name: u.fullName,
           phone: u.phone,
           address: u.address,
           role_id: u.roleId,
           is_active: true,
-        },
-        { onConflict: "email" }
-      )
-      .select()
-      .single();
+        })
+        .eq("id", existingProfileByAuth.id)
+        .select()
+        .single());
+    } else {
+      ({ data: prof, error: profErr } = await sb
+        .from("profiles")
+        .upsert(
+          {
+            auth_user_id: authUser.id,
+            email: u.email,
+            full_name: u.fullName,
+            phone: u.phone,
+            address: u.address,
+            role_id: u.roleId,
+            is_active: true,
+          },
+          { onConflict: "email" }
+        )
+        .select()
+        .single());
+    }
 
     if (profErr) throw profErr;
     profileMap[u.roleId] = prof;

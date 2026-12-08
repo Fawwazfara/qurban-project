@@ -1,8 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --font-sans: "Instrument Sans";
+  --font-serif: "Newsreader";
+  --font-mono: "JetBrains Mono";
+
   /* Landing Page Warm Paper & Ink Neutral Ramp */
   --bg-canvas: #f7f4ee;
   --bg-card: #fdfbf7;

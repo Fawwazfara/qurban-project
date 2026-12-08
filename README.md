@@ -17,9 +17,9 @@ Buka `http://localhost:3005`.
 
 Semua akun uji coba menggunakan kata sandi `password123`:
 
-- **Administrator**: `admin@alamanah.or.id`
-- **Panitia Qurban**: `panitia@alamanah.or.id`
-- **Peserta Qurban**: `peserta@alamanah.or.id`
+- **Administrator**: `admin@assajjad.com`
+- **Panitia Qurban**: `panitia@assajjad.com`
+- **User / Peserta Qurban**: `user@assajjad.com`
 
 ## Konfigurasi Produksi (Supabase & Midtrans)
 

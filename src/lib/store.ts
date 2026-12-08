@@ -29,7 +29,7 @@ function createSeedDatabase(): DatabaseState {
   const profiles: Profile[] = [
     {
       id: "usr-admin-1",
-      email: "admin@alamanah.or.id",
+      email: "admin@assajjad.com",
       passwordHash: defaultPass,
       fullName: "H. Ahmad Fauzi",
       phone: "081288104400",
@@ -41,7 +41,7 @@ function createSeedDatabase(): DatabaseState {
     },
     {
       id: "usr-panitia-1",
-      email: "panitia@alamanah.or.id",
+      email: "panitia@assajjad.com",
       passwordHash: defaultPass,
       fullName: "Ridwan Hakim",
       phone: "081399201122",
@@ -53,7 +53,7 @@ function createSeedDatabase(): DatabaseState {
     },
     {
       id: "usr-peserta-1",
-      email: "peserta@alamanah.or.id",
+      email: "user@assajjad.com",
       passwordHash: defaultPass,
       fullName: "Budi Santoso",
       phone: "081234567890",

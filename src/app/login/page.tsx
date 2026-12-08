@@ -7,9 +7,9 @@ import { BrandMark } from "@/components/brand-mark";
 import { Button, Card, Input } from "@/components/ui/primitives";
 
 const DEMO_ACCOUNTS = [
-  { role: "Administrator", email: "admin@alamanah.or.id", pass: "password123" },
-  { role: "Panitia qurban", email: "panitia@alamanah.or.id", pass: "password123" },
-  { role: "Peserta qurban", email: "peserta@alamanah.or.id", pass: "password123" },
+  { role: "Administrator", email: "admin@assajjad.com", pass: "password123" },
+  { role: "Panitia qurban", email: "panitia@assajjad.com", pass: "password123" },
+  { role: "User / Peserta qurban", email: "user@assajjad.com", pass: "password123" },
 ];
 
 export default function LoginPage() {
