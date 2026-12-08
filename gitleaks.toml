@@ -1,0 +1,17 @@
+title = "qurbantrack gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore Next.js build output, dependencies, lockfiles, and sample files"
+paths = [
+    '''(?i)\.lock$''',
+    '''(?i)package-lock\.json$''',
+    '''(?i)\.env\.example$''',
+    '''(^|/)node_modules/''',
+    '''(^|/)\.next/''',
+    '''(^|/)\.next-[^/]+/''',
+    '''(^|/)data/''',
+]
+

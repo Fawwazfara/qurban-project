@@ -8,7 +8,7 @@ appPipeline(
         build: [ enabled: true ]
     ],
     security: [
-        gitleaks: [ useBundledConfig: true ],
+        gitleaks: [ useBundledConfig: false ],
         trivy: [
             enabled: true,
             severity: 'CRITICAL',
@@ -19,7 +19,7 @@ appPipeline(
     ],
     docker: [
         registry: 'ghcr.io',
-        credentialsId: 'ghcr-creds',
+        credentialsId: 'github-token',
         imageName: 'fawwazfara/qurbantrack',
         additionalTags: ['latest'],
         scanImage: [
@@ -35,8 +35,8 @@ appPipeline(
     //     enabled: true,
     //     strategy: 'ssh-compose',
     //     host: 'IP_VPS_ANDA',
-    //     user: 'deploy',
-    //     credentialsId: 'prod-ssh-key',
+    //     user: 'ubuntu',
+    //     credentialsId: 'tencent-ssh-key',
     //     remoteDir: '/opt/qurbantrack',
     //     composeFile: 'docker-compose.yml',
     //     service: 'qurbantrack'
