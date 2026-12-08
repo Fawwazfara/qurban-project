@@ -20,7 +20,7 @@ appPipeline(
     docker: [
         registry: 'ghcr.io',
         credentialsId: 'github-token',
-        imageName: 'fawwazfara/qurbantrack',
+        imageName: 'ghcr.io/fawwazfara/qurbantrack',
         additionalTags: ['latest'],
         scanImage: [
             enabled: true,
